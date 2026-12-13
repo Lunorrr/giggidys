@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lux Unblocker — Official Launch Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #050506;
+      --surface: #0b0c0f;
+      --hairline: rgba(255, 255, 255, 0.1);
+      --hairline-strong: rgba(237, 230, 218, 0.28);
+      --ivory: #f5f3ef;
+      --platinum: #ede6da;
+      --muted: #8a8880;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #030304;
+      color: var(--ivory);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      position: relative;
+      height: 100vh;
+      max-height: 100vh;
+      aspect-ratio: 9 / 16;
+      width: auto;
+      max-width: 100vw;
+      background: var(--bg);
+      overflow: hidden;
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-aspect-ratio: 9/16) {
+      .stage {
+        width: 100vw;
+        height: 100vh;
+        aspect-ratio: auto;
+        border: none;
+      }
+    }
+
+    /* Architectural overhead studio vignette + grain */
+    .studio-wash {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(237, 230, 218, 0.065), transparent 72%),
+        radial-gradient(ellipse 90% 45% at 50% 100%, rgba(255, 255, 255, 0.025), transparent 70%);
+    }
+
+    .grain-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.028;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .arch-spotlight {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(237, 230, 218, 0.06) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Hairline editorial story bars */
+    .story-bars {
+      position: absolute;
+      top: 14px;
+      left: 20px;
+      right: 20px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .story-bar {
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .story-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--platinum);
+    }
+
+    /* Clean monochrome editorial header (zero pulsing dots, zero pills) */
+    .hud-top {
+      position: absolute;
+      top: 28px;
+      left: 20px;
+      right: 20px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .hud-index {
+      color: var(--platinum);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scenes {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      perspective: 1200px;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      padding: 74px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .headline {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 8vw, 43px);
+      line-height: 0.96;
+      letter-spacing: -0.042em;
+      color: var(--ivory);
+      text-wrap: balance;
+    }
+
+    .headline .warm {
+      color: var(--platinum);
+    }
+
+    .word-line {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .subcopy {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #a6a39a;
+      max-width: 96%;
+    }
+
+    .visual-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+      perspective: 1100px;
+    }
+
+    /* Clean architectural capture frame — no fake macOS titlebars or dots */
+    .plate {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: #08090c;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 26px 65px -16px rgba(0, 0, 0, 0.9);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .plate img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .plate-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      z-index: 4;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: rgba(245, 243, 239, 0.85);
+      background: rgba(5, 5, 6, 0.78);
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .specular-sweep {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 36%, rgba(237, 230, 218, 0.12) 50%, transparent 64%);
+      pointer-events: none;
+    }
+
+    /* Scene layouts */
+    .scene-0 .plate-primary {
+      width: 98%;
+      transform-origin: center center;
+    }
+    .scene-0 .plate-secondary {
+      position: absolute;
+      width: 76%;
+      right: 0;
+      bottom: 0;
+    }
+
+    .scene-1 .plate-win2k {
+      width: 96%;
+      height: 315px;
+      align-self: flex-start;
+    }
+    .scene-1 .plate-win2k img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: left top;
+    }
+    .scene-1 .plate-exe {
+      position: absolute;
+      width: 82%;
+      right: 0;
+      bottom: 4px;
+      height: 215px;
+    }
+    .scene-1 .plate-exe img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .scene-2 .plate-gta {
+      width: 98%;
+      align-self: flex-start;
+      margin-top: 8px;
+    }
+    .scene-2 .plate-cmdk {
+      position: absolute;
+      width: 90%;
+      left: 5%;
+      bottom: 2px;
+    }
+
+    .scene-3 .plate-tiktok {
+      width: 94%;
+      height: 430px;
+    }
+    .scene-3 .plate-tiktok img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .fan-stack {
+      position: relative;
+      width: 100%;
+      height: 418px;
+    }
+
+    .fan-card {
+      position: absolute;
+      width: 84%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      background: #08090c;
+    }
+
+    .fan-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .fan-movies { top: 4px; left: 0; z-index: 1; }
+    .fan-ai { top: 106px; right: 0; z-index: 2; }
+    .fan-chat { top: 214px; left: 6%; z-index: 3; }
+
+    /* Quiet unboxed hairline editorial footer band */
+    .editorial-foot {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .foot-k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .foot-v {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    /* Finale */
+    .scene-5 {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .finale-mark {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0c0f;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .finale-cta {
+      margin-top: 24px;
+      width: 100%;
+      max-width: 332px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      background: var(--platinum);
+      color: #050506;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+    }
+
+    .finale-triptych {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .finale-tile {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      aspect-ratio: 16 / 10;
+    }
+
+    .finale-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+    }
+    .controls.hidden {
+      display: none;
+    }
+    .ctrl-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(11, 12, 15, 0.9);
+      color: var(--ivory);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="studio-wash"></div>
+    <div class="arch-spotlight" id="arch-spotlight"></div>
+    <div class="grain-layer"></div>
+
+    <div class="story-bars" id="story-bars">
+      <div class="story-bar"><div class="story-bar-fill"></div></div>
+      <div class="story-bar"><div class="story-bar-fill"></div></div>
+      <div class="story-bar"><div class="story-bar-fill"></div></div>
+      <div class="story-bar"><div class="story-bar-fill"></div></div>
+      <div class="story-bar"><div class="story-bar-fill"></div></div>
+      <div class="story-bar"><div class="story-bar-fill"></div></div>
+    </div>
+
+    <header class="hud-top">
+      <div class="hud-brand">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 22 12 12 22 2 12 12 2" />
+        </svg>
+        <span>Lux Unblocker</span>
+      </div>
+      <div class="hud-index" id="hud-tag">01 / Public Beta</div>
+    </header>
+
+    <div class="scenes" id="scenes">
+      <!-- SCENE 0 -->
+      <section class="scene scene-0" data-duration="3000" data-tag="01 / Public Beta">
+        <div>
+          <p class="kicker">Free &amp; Unblocked Everywhere</p>
+          <h1 class="headline">
+            <span class="word-line">Stop Getting</span>
+            <span class="word-line warm">Blocked.</span>
+          </h1>
+          <p class="subcopy">
+            Reverse stealth gateway, real Windows x86 VM &amp; .exe execution, 899+ games, and Lux AI in one studio.
+          </p>
+        </div>
+
+        <div class="visual-stage">
+          <div class="plate plate-primary">
+            <img src="/promo-assets/promo_home.png" alt="Lux Unblocker Obsidian Home" />
+            <div class="specular-sweep"></div>
+          </div>
+          <div class="plate plate-secondary">
+            <img src="/promo-assets/promo_bento.png" alt="Lux Unblocker Studio Bento" />
+          </div>
+        </div>
+
+        <div class="editorial-foot">
+          <div>
+            <div class="foot-k">Access</div>
+            <div class="foot-v">100% Free Forever</div>
+          </div>
+          <div>
+            <div class="foot-k">Release</div>
+            <div class="foot-v">Beta · Dropping Soon</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 1: REAL WINDOWS VM + REAL .EXE RUNNER -->
+      <section class="scene scene-1" data-duration="3600" data-tag="02 / Windows VM & .EXE">
+        <div>
+          <p class="kicker">WebAssembly x86 &amp; BoxedWine Wine 1.7.55</p>
+          <h2 class="headline">
+            <span class="word-line">Real Windows VM.</span>
+            <span class="word-line warm">Real .EXE Files.</span>
+          </h2>
+          <p class="subcopy">
+            Boot real x86 Windows 2000 &amp; 98 SE inside WebAssembly, drop local Win32 .exe files, or stream Cloud GPUs.
+          </p>
+        </div>
+
+        <div class="visual-stage">
+          <div class="plate plate-win2k">
+            <img src="/promo-assets/promo_winvm.png" alt="Real Windows 2000 x86 VM Booting Live" />
+            <span class="plate-caption">v86 x86 VM · Windows 2000 Pro</span>
+            <div class="specular-sweep"></div>
+          </div>
+          <div class="plate plate-exe">
+            <img src="/promo-assets/promo_exe_runner.png" alt="Real BoxedWine Win32 EXE Runner" />
+            <span class="plate-caption">BoxedWine WASM · Run .EXE</span>
+          </div>
+        </div>
+
+        <div class="editorial-foot">
+          <div>
+            <div class="foot-k">Local Emulation</div>
+            <div class="foot-v">Win2K · Win98 · .EXE</div>
+          </div>
+          <div>
+            <div class="foot-k">Cloud GPU</div>
+            <div class="foot-v">Roblox + GeForce Now</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: GTA 3 + 899 GAMES + CTRL+K -->
+      <section class="scene scene-2" data-duration="3200" data-tag="03 / 899+ Games">
+        <div>
+          <p class="kicker">Zero Downloads · Instant Launch</p>
+          <h2 class="headline">
+            <span class="word-line">Play GTA 3</span>
+            <span class="word-line warm">+ 899 Games.</span>
+          </h2>
+          <p class="subcopy">
+            Full browser Liberty City port alongside 899 unblocked titles and Ctrl+K command launcher.
+          </p>
+        </div>
+
+        <div class="visual-stage">
+          <div class="plate plate-gta">
+            <img src="/promo-assets/promo_games_gta3.png" alt="GTA 3 and Games Catalog" />
+            <div class="specular-sweep"></div>
+          </div>
+          <div class="plate plate-cmdk">
+            <img src="/promo-assets/promo_cmdk.png" alt="Ctrl+K Command Palette" />
+          </div>
+        </div>
+
+        <div class="editorial-foot">
+          <div>
+            <div class="foot-k">Library</div>
+            <div class="foot-v">899 Verified Games</div>
+          </div>
+          <div>
+            <div class="foot-k">Stealth</div>
+            <div class="foot-v">Shift+Esc Panic Cloak</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: TIKTOK UNBLOCKED -->
+      <section class="scene scene-3" data-duration="3100" data-tag="04 / Stealth Browser">
+        <div>
+          <p class="kicker">Reverse Web Gateway</p>
+          <h2 class="headline">
+            <span class="word-line">Watch TikTok</span>
+            <span class="word-line warm">Anywhere.</span>
+          </h2>
+          <p class="subcopy">
+            Stream your For You feed, Discord &amp; live web apps directly inside Lux Browser with URL + WS tunneling.
+          </p>
+        </div>
+
+        <div class="visual-stage">
+          <div class="plate plate-tiktok">
+            <img src="/promo-assets/promo_tiktok.png" alt="TikTok running inside Lux Browser" />
+            <div class="specular-sweep"></div>
+          </div>
+        </div>
+
+        <div class="editorial-foot">
+          <div>
+            <div class="foot-k">Transport</div>
+            <div class="foot-v">Full URL + WS Tunnel</div>
+          </div>
+          <div>
+            <div class="foot-k">Sites</div>
+            <div class="foot-v">TikTok · Discord · Web</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: MOVIES + AI + CHAT -->
+      <section class="scene scene-4" data-duration="3400" data-tag="05 / Studio Suite">
+        <div>
+          <p class="kicker">Unified Obsidian Workspace</p>
+          <h2 class="headline">
+            <span class="word-line">Cinema,</span>
+            <span class="word-line warm">AI &amp; Chat.</span>
+          </h2>
+          <p class="subcopy">
+            Free 2008–2023 open &amp; indie film, instant Gemini + Groq answers, and live #general rooms.
+          </p>
+        </div>
+
+        <div class="visual-stage">
+          <div class="fan-stack">
+            <div class="fan-card fan-movies">
+              <img src="/promo-assets/promo_movies.png" alt="Modern Cinema Library" />
+            </div>
+            <div class="fan-card fan-ai">
+              <img src="/promo-assets/promo_ai.png" alt="Lux AI Assistant" />
+            </div>
+            <div class="fan-card fan-chat">
+              <img src="/promo-assets/promo_chatroom.png" alt="Live Chatroom" />
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-foot">
+          <div>
+            <div class="foot-k">Cinema</div>
+            <div class="foot-v">HD Modern Open Film</div>
+          </div>
+          <div>
+            <div class="foot-k">Inference</div>
+            <div class="foot-v">Gemini + Groq AI</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: ARCHITECTURAL FINALE -->
+      <section class="scene scene-5" data-duration="3200" data-tag="06 / Dropping Soon">
+        <div style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+          <div class="finale-mark">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ede6da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 22 12 12 22 2 12 12 2" />
+              <circle cx="12" cy="12" r="2.2" fill="#ede6da" stroke="none" />
+            </svg>
+          </div>
+          <p class="kicker">Coming Soon · Free &amp; Unblocked Everywhere</p>
+          <h2 class="headline" style="font-size: clamp(36px, 9.2vw, 48px);">
+            <span class="word-line">Lux</span>
+            <span class="word-line warm">Unblocker</span>
+          </h2>
+          <p class="subcopy" style="max-width: 88%; margin-left: auto; margin-right: auto;">
+            Real Windows VM &amp; .EXE · GTA 3 &amp; 899 Games · TikTok · Cinema · Lux AI
+          </p>
+
+          <div class="finale-cta">
+            PUBLIC BETA DROPPING SOON · FREE
+          </div>
+
+          <div class="finale-triptych">
+            <div class="finale-tile"><img src="/promo-assets/promo_winvm.png" alt="Windows VM" /></div>
+            <div class="finale-tile"><img src="/promo-assets/promo_games_gta3.png" alt="GTA 3" /></div>
+            <div class="finale-tile"><img src="/promo-assets/promo_tiktok.png" alt="TikTok" /></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="controls" id="controls">
+      <button class="ctrl-btn" id="replay-btn" type="button">Replay</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const autostart = params.get('autostart') === '1';
+      const renderMode = params.get('render') === '1';
+      if (autostart || renderMode) {
+        document.getElementById('controls').classList.add('hidden');
+      }
+
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      const easeOutExpo = (t) => {
+        const x = clamp(t);
+        return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+      };
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const seg = (elapsed, start, dur) => clamp((elapsed - start) / dur);
+
+      const scenes = Array.from(document.querySelectorAll('.scene'));
+      const barFills = Array.from(document.querySelectorAll('.story-bar-fill'));
+      const hudTag = document.getElementById('hud-tag');
+      const spotlight = document.getElementById('arch-spotlight');
+
+      const durations = scenes.map((s) => Number(s.dataset.duration || 3000));
+      const starts = [];
+      let totalDuration = 0;
+      durations.forEach((d) => {
+        starts.push(totalDuration);
+        totalDuration += d;
+      });
+      window.__PROMO_TOTAL_MS = totalDuration;
+
+      function animateTextAndFooter(sc, localMs, durMs) {
+        const kicker = sc.querySelector('.kicker');
+        if (kicker) {
+          const p = easeOutCubic(seg(localMs, 30, 300));
+          kicker.style.opacity = String(p);
+          kicker.style.transform = `translateY(${lerp(8, 0, p).toFixed(2)}px)`;
+        }
+        const words = sc.querySelectorAll('.word-line');
+        words.forEach((w, idx) => {
+          const p = easeOutExpo(seg(localMs, 60 + idx * 75, 420));
+          w.style.opacity = String(p);
+          w.style.transform = `translateY(${lerp(18, 0, p).toFixed(2)}px)`;
+        });
+        const sub = sc.querySelector('.subcopy');
+        if (sub) {
+          const p = easeOutCubic(seg(localMs, 170, 380));
+          sub.style.opacity = String(p);
+          sub.style.transform = `translateY(${lerp(10, 0, p).toFixed(2)}px)`;
+        }
+        const foot = sc.querySelector('.editorial-foot');
+        if (foot) {
+          const p = easeOutCubic(seg(localMs, 220, 380));
+          foot.style.opacity = String(p);
+          foot.style.transform = `translateY(${lerp(10, 0, p).toFixed(2)}px)`;
+        }
+        const sweep = sc.querySelector('.specular-sweep');
+        if (sweep) {
+          const sp = seg(localMs, 340, Math.min(1600, durMs - 400));
+          sweep.style.transform = `translateX(${lerp(-120, 140, sp).toFixed(1)}%)`;
+        }
+      }
+
+      function renderAt(ms) {
+        const clampedMs = clamp(ms, 0, totalDuration);
+
+        let activeIdx = scenes.length - 1;
+        for (let i = 0; i < scenes.length; i++) {
+          if (clampedMs < starts[i] + durations[i]) {
+            activeIdx = i;
+            break;
+          }
+        }
+
+        hudTag.textContent = scenes[activeIdx].dataset.tag || '01 / Public Beta';
+        const driftX = Math.sin((clampedMs / totalDuration) * Math.PI * 2) * 28;
+        const driftY = Math.cos((clampedMs / totalDuration) * Math.PI * 2) * 22;
+        spotlight.style.transform = `translate(calc(-50% + ${driftX.toFixed(1)}px), calc(-50% + ${driftY.toFixed(1)}px))`;
+
+        for (let i = 0; i < scenes.length; i++) {
+          const local = clamp((clampedMs - starts[i]) / durations[i]);
+          barFills[i].style.width = `${(local * 100).toFixed(2)}%`;
+        }
+
+        scenes.forEach((sc, i) => {
+          const sStart = starts[i];
+          const dur = durations[i];
+          const localMs = clampedMs - sStart;
+
+          let sceneOpacity = 0;
+          let sceneY = 0;
+          let sceneScale = 1;
+
+          if (localMs >= -40 && localMs <= dur + 240) {
+            if (localMs < 260) {
+              const ep = easeOutCubic(localMs / 260);
+              sceneOpacity = ep;
+              sceneY = lerp(16, 0, ep);
+              sceneScale = lerp(0.985, 1, ep);
+            } else if (i < scenes.length - 1 && localMs > dur - 220) {
+              const xp = clamp((localMs - (dur - 220)) / 220);
+              sceneOpacity = 1 - xp;
+              sceneY = lerp(0, -14, xp);
+              sceneScale = lerp(1, 1.015, xp);
+            } else {
+              sceneOpacity = 1;
+            }
+          }
+
+          sc.style.opacity = sceneOpacity.toFixed(3);
+          sc.style.transform = `translate3d(0, ${sceneY.toFixed(2)}px, 0) scale(${sceneScale.toFixed(4)})`;
+
+          if (sceneOpacity <= 0.005) return;
+          animateTextAndFooter(sc, Math.max(0, localMs), dur);
+
+          const p = clamp(localMs / dur);
+
+          if (i === 0) {
+            const prim = sc.querySelector('.plate-primary');
+            const sec = sc.querySelector('.plate-secondary');
+            const pm = easeOutCubic(p);
+            prim.style.transform = `translateY(${lerp(-18, -32, pm).toFixed(1)}px) rotateX(${lerp(3.5, 0, pm).toFixed(2)}deg) scale(${lerp(0.97, 1.01, pm).toFixed(3)})`;
+            const sp = easeOutExpo(seg(localMs, 380, 760));
+            sec.style.opacity = sp.toFixed(3);
+            sec.style.transform = `translate3d(${lerp(24, 0, sp).toFixed(1)}px, ${lerp(22, 0, sp).toFixed(1)}px, 32px)`;
+          } else if (i === 1) {
+            const w2k = sc.querySelector('.plate-win2k');
+            const exe = sc.querySelector('.plate-exe');
+            const img2k = w2k.querySelector('img');
+            const wp = easeOutExpo(seg(localMs, 90, 620));
+            w2k.style.opacity = wp.toFixed(3);
+            w2k.style.transform = `translateY(${lerp(18, 0, wp).toFixed(1)}px) scale(${lerp(0.98, 1.0, wp).toFixed(3)})`;
+            img2k.style.transform = `scale(${lerp(1.06, 1.0, p).toFixed(3)})`;
+
+            const ep = easeOutExpo(seg(localMs, 520, 760));
+            exe.style.opacity = ep.toFixed(3);
+            exe.style.transform = `translate3d(${lerp(28, 0, ep).toFixed(1)}px, ${lerp(26, 0, ep).toFixed(1)}px, 40px)`;
+          } else if (i === 2) {
+            const gta = sc.querySelector('.plate-gta');
+            const cmdk = sc.querySelector('.plate-cmdk');
+            gta.style.transform = `translateY(${lerp(4, -4, easeOutCubic(p)).toFixed(1)}px)`;
+            const cp = easeOutExpo(seg(localMs, 420, 680));
+            cmdk.style.opacity = cp.toFixed(3);
+            cmdk.style.transform = `translate3d(0, ${lerp(28, 0, cp).toFixed(1)}px, 50px) scale(${lerp(0.95, 1, cp).toFixed(3)})`;
+          } else if (i === 3) {
+            const tik = sc.querySelector('.plate-tiktok');
+            const img = tik.querySelector('img');
+            tik.style.transform = `scale(${lerp(0.97, 1.01, easeOutCubic(p)).toFixed(3)})`;
+            img.style.objectPosition = `center ${lerp(14, 62, p).toFixed(1)}%`;
+          } else if (i === 4) {
+            const m = sc.querySelector('.fan-movies');
+            const a = sc.querySelector('.fan-ai');
+            const c = sc.querySelector('.fan-chat');
+            const mp = easeOutExpo(seg(localMs, 100, 620));
+            const ap = easeOutExpo(seg(localMs, 380, 620));
+            const cp = easeOutExpo(seg(localMs, 680, 620));
+            m.style.opacity = mp.toFixed(3);
+            m.style.transform = `translateX(${lerp(-24, 0, mp).toFixed(1)}px) rotate(-1.5deg)`;
+            a.style.opacity = ap.toFixed(3);
+            a.style.transform = `translateX(${lerp(24, 0, ap).toFixed(1)}px) rotate(1.5deg)`;
+            c.style.opacity = cp.toFixed(3);
+            c.style.transform = `translateY(${lerp(24, 0, cp).toFixed(1)}px)`;
+          } else if (i === 5) {
+            const mark = sc.querySelector('.finale-mark');
+            const cta = sc.querySelector('.finale-cta');
+            const grid = sc.querySelector('.finale-triptych');
+            const lp = easeOutExpo(seg(localMs, 60, 480));
+            const cp = easeOutCubic(seg(localMs, 260, 480));
+            const gp = easeOutCubic(seg(localMs, 420, 500));
+            mark.style.opacity = lp.toFixed(3);
+            mark.style.transform = `scale(${lerp(0.86, 1, lp).toFixed(3)})`;
+            cta.style.opacity = cp.toFixed(3);
+            cta.style.transform = `translateY(${lerp(14, 0, cp).toFixed(1)}px)`;
+            grid.style.opacity = gp.toFixed(3);
+            grid.style.transform = `translateY(${lerp(16, 0, gp).toFixed(1)}px)`;
+          }
+        });
+      }
+
+      window.__RENDER_AT = renderAt;
+      window.__PROMO_READY = false;
+
+      let startWall = performance.now();
+      let rafId = null;
+
+      function loop(now) {
+        const elapsed = now - startWall;
+        renderAt(elapsed);
+        if (elapsed >= totalDuration) {
+          if (!autostart) {
+            if (elapsed >= totalDuration + 1800) {
+              startLive();
+              return;
+            }
+          } else {
+            return;
+          }
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function startLive() {
+        if (rafId) cancelAnimationFrame(rafId);
+        startWall = performance.now();
+        renderAt(0);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      document.getElementById('replay-btn').addEventListener('click', startLive);
+
+      const imgs = Array.from(document.querySelectorAll('img'));
+      Promise.all([
+        document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve(),
+        ...imgs.map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        ),
+      ]).then(() => {
+        window.__PROMO_READY = true;
+        if (renderMode) {
+          renderAt(0);
+        } else {
+          startLive();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

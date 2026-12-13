@@ -1,0 +1,593 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-cursive: 'Satisfy', Georgia, cursive;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --lux-bg: #000000;
+    --lux-surface: #08070f;
+    --lux-surface-hover: #131122;
+    --lux-accent: #a855f7;
+    --lux-accent-fg: #ffffff;
+    --lux-accent-soft: rgba(168, 85, 247, 0.16);
+    --lux-glow: rgba(168, 85, 247, 0.42);
+    --lux-border: rgba(255, 255, 255, 0.085);
+    --lux-border-strong: rgba(192, 132, 252, 0.36);
+    --lux-text: #f8faff;
+    --lux-muted: #8b89a3;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background-color: var(--lux-bg);
+    color: var(--lux-text);
+    font-family: var(--font-sans);
+    letter-spacing: -0.005em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.lux-ambient-canvas {
+  position: relative;
+  background-color: var(--lux-bg);
+}
+
+.lux-ambient-canvas::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes luxAuroraFloat {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+}
+
+.lux-blur-orb {
+  animation: luxAuroraFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Custom sleek glacial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(226, 232, 240, 0.16);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 232, 240, 0.32);
+}
+
+/* Seamless Floating Top Bar & Smoked Blurry Frost Sidebar */
+.lux-header-glass {
+  background-color: transparent;
+}
+
+.lux-rail-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(4, 4, 7, 0.9) 0%,
+    rgba(6, 5, 13, 0.82) 60%,
+    rgba(13, 7, 28, 0.62) 100%
+  );
+  border-right: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(48px) saturate(180%);
+}
+
+.lux-surface,
+.lux-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 13, 25, 0.72) 0%,
+    rgba(5, 5, 10, 0.86) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 26px 60px -24px rgba(0, 0, 0, 0.92),
+    0 0 44px -24px var(--lux-glow);
+  backdrop-filter: blur(38px) saturate(180%);
+}
+
+.lux-surface-interactive {
+  position: relative;
+  background-color: rgba(8, 8, 15, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 36px -20px rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(30px) saturate(175%);
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-surface-interactive:hover,
+.lux-surface-interactive:focus-within {
+  background-color: rgba(18, 15, 30, 0.82);
+  border-color: rgba(192, 132, 252, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 22px 46px -20px rgba(0, 0, 0, 0.95),
+    0 0 34px -12px var(--lux-glow);
+  transform: translateY(-1px);
+}
+
+.lux-btn-primary {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(243, 232, 255, 0.94) 100%
+  );
+  color: #07050c;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 8px 26px -6px rgba(192, 132, 252, 0.55);
+  transition:
+    opacity 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-btn-primary:hover {
+  opacity: 0.96;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 12px 32px -4px rgba(192, 132, 252, 0.72);
+}
+
+.lux-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.lux-btn-ghost {
+  background-color: rgba(12, 11, 20, 0.72);
+  color: #ece8fa;
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(24px);
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-btn-ghost:hover {
+  background-color: rgba(24, 20, 38, 0.85);
+  border-color: rgba(192, 132, 252, 0.34);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 20px -10px var(--lux-glow);
+}
+
+.lux-accent-text {
+  color: var(--lux-accent);
+}
+
+.lux-accent-border {
+  border-color: var(--lux-border-strong);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes luxFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lux-enter {
+  animation: luxFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes luxInkDraw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes luxInkBloom {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.52))
+      drop-shadow(0 0 34px color-mix(in srgb, var(--lux-accent) 68%, rgba(168, 85, 247, 0.48)));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.7))
+      drop-shadow(0 0 52px color-mix(in srgb, var(--lux-accent) 82%, rgba(192, 132, 252, 0.6)));
+  }
+}
+
+.lux-calligraphy-svg {
+  animation: luxInkBloom 5.4s ease-in-out infinite;
+  will-change: filter;
+}
+
+.lux-ink-stroke {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: luxInkDraw var(--draw-dur, 420ms) cubic-bezier(0.32, 0.04, 0.2, 1) var(--draw-delay, 0ms) forwards;
+}
+
+/* Pitch Obsidian Smoked Glass Command Bar */
+.lux-search-glow {
+  background-color: rgba(7, 7, 13, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 64px -22px rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(36px) saturate(180%);
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-search-glow:focus-within,
+.lux-search-glow:hover {
+  background-color: rgba(12, 10, 20, 0.9);
+  border-color: rgba(192, 132, 252, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 28px 70px -20px rgba(0, 0, 0, 0.98),
+    0 0 46px -14px var(--lux-glow);
+}
+
+.lux-command-dropdown {
+  background-color: rgba(7, 6, 14, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 30px 72px -16px rgba(0, 0, 0, 0.98);
+  backdrop-filter: blur(38px) saturate(185%);
+}
+
+.lux-globe-stage {
+  perspective: 1350px;
+  perspective-origin: 50% 48%;
+}
+
+.lux-globe-track {
+  transform-style: preserve-3d;
+}
+
+.lux-poster-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(192, 132, 252, 0.14);
+  transition:
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-poster-card:hover {
+  box-shadow:
+    0 32px 68px -16px rgba(0, 0, 0, 0.98),
+    0 0 0 1px var(--lux-border-strong),
+    0 0 38px -12px var(--lux-glow);
+}
+
+/* Custom sleek frost scrub / volume slider */
+input[type='range'].lux-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(192, 132, 252, 0.22);
+  cursor: pointer;
+}
+
+input[type='range'].lux-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--lux-accent);
+  border: 2px solid #05050a;
+  box-shadow: 0 0 12px var(--lux-glow);
+  transition: transform 120ms ease;
+}
+
+input[type='range'].lux-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.22);
+}
+
+/* Cinema Kinetic Visuals */
+@keyframes luxKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0.8%, -0.4%, 0);
+  }
+}
+
+@keyframes luxCinemaBeam {
+  0% {
+    opacity: 0.28;
+    transform: translate3d(-18%, -8%, 0) rotate(-14deg) scale(1);
+  }
+  50% {
+    opacity: 0.46;
+    transform: translate3d(12%, 4%, 0) rotate(-10deg) scale(1.06);
+  }
+  100% {
+    opacity: 0.28;
+    transform: translate3d(-18%, -8%, 0) rotate(-14deg) scale(1);
+  }
+}
+
+@keyframes luxSheenSweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes luxAmbientPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.03);
+  }
+}
+
+.lux-ken-burns {
+  animation: luxKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.lux-cinema-beam {
+  animation: luxCinemaBeam 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.lux-ambient-pulse {
+  animation: luxAmbientPulse 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.lux-netflix-card {
+  position: relative;
+  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale3d(var(--sc, 1), var(--sc, 1), 1);
+  box-shadow:
+    0 18px 42px -18px rgba(0, 0, 0, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(192, 132, 252, 0.12);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+  will-change: transform;
+}
+
+.lux-netflix-card:hover,
+.lux-netflix-card:focus-visible {
+  --sc: 1.05;
+  z-index: 20;
+  box-shadow:
+    0 34px 72px -18px rgba(0, 0, 0, 0.98),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 1px rgba(192, 132, 252, 0.42),
+    0 0 48px -12px var(--lux-glow);
+}
+
+.lux-netflix-card .lux-card-glare {
+  background: radial-gradient(
+    circle 210px at var(--mx, 50%) var(--my, 20%),
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.05) 45%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.lux-netflix-card:hover .lux-card-glare {
+  opacity: 1;
+}
+
+.lux-netflix-card .lux-sheen-bar {
+  opacity: 0;
+}
+
+.lux-netflix-card:hover .lux-sheen-bar {
+  opacity: 1;
+  animation: luxSheenSweep 720ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.lux-top10-numeral {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.78;
+  letter-spacing: -0.07em;
+  color: rgba(6, 5, 13, 0.96);
+  -webkit-text-stroke: 2.5px rgba(216, 180, 254, 0.48);
+  text-shadow: 0 14px 34px rgba(0, 0, 0, 0.92);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-text-stroke-color 220ms ease;
+}
+
+.group:hover .lux-top10-numeral {
+  transform: translate3d(-4px, -4px, 0) scale(1.05);
+  -webkit-text-stroke-color: var(--lux-accent);
+}
+
+/* Realistic Optical Frost Glass Bezel & Stage */
+.lux-tactile-deck {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lux-surface) 78%, rgba(255, 255, 255, 0.08)) 0%,
+    color-mix(in srgb, var(--lux-bg) 90%, rgba(5, 4, 12, 0.92)) 100%
+  );
+  border: 1px solid rgba(192, 132, 252, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 24px 64px -24px rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(28px) saturate(175%);
+}
+
+.lux-cinema-stage {
+  background: #030307;
+  border: 1px solid rgba(192, 132, 252, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 42px 110px -24px rgba(0, 0, 0, 0.98),
+    0 0 80px -28px var(--lux-glow);
+}
+
+@keyframes luxHeroGlow {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale3d(1.04, 1.04, 1);
+  }
+}
+
+.lux-cinema-aura {
+  animation: luxHeroGlow 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes luxEqBar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes luxSpinVinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lux-eq-bar {
+  transform-origin: bottom;
+  animation: luxEqBar 0.85s ease-in-out infinite;
+}
+
+.lux-spin-vinyl {
+  animation: luxSpinVinyl 9s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-enter,
+  .lux-blur-orb,
+  .lux-calligraphy-svg,
+  .lux-surface-interactive,
+  .lux-search-glow,
+  .lux-btn-primary,
+  .lux-btn-ghost,
+  .lux-poster-card,
+  .lux-ken-burns,
+  .lux-cinema-beam,
+  .lux-ambient-pulse,
+  .lux-cinema-aura,
+  .lux-netflix-card,
+  .lux-sheen-bar,
+  .lux-top10-numeral,
+  .lux-eq-bar,
+  .lux-spin-vinyl {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .lux-ink-stroke {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

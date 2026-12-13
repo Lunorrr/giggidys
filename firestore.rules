@@ -1,0 +1,306 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'tocktick637@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidBoundedStringArray(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 128));
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'lockdownEnabled', 'lockdownTitle', 'lockdownMessage',
+          'announcementEnabled', 'announcementText', 'announcementTone',
+          'announcementPinned', 'announcementDismissible',
+          'appsEnabled', 'gamesEnabled', 'chatEnabled', 'chatLocked',
+          'settingsEnabled', 'aboutBlankEnabled', 'disableAds',
+          'pinnedGameIds', 'disabledGameIds',
+          'cloudProxyEnabled', 'cloudRelayUrl', 'cloudWispUrl', 'cloudCustomProxyUrl',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'lockdownEnabled', 'lockdownTitle', 'lockdownMessage',
+          'announcementEnabled', 'announcementText', 'announcementTone',
+          'announcementPinned', 'announcementDismissible',
+          'appsEnabled', 'gamesEnabled', 'chatEnabled', 'chatLocked',
+          'settingsEnabled', 'aboutBlankEnabled', 'disableAds',
+          'pinnedGameIds', 'disabledGameIds',
+          'cloudProxyEnabled', 'cloudRelayUrl', 'cloudWispUrl', 'cloudCustomProxyUrl',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.lockdownEnabled is bool
+        && data.lockdownTitle is string && data.lockdownTitle.size() >= 1 && data.lockdownTitle.size() <= 120
+        && data.lockdownMessage is string && data.lockdownMessage.size() >= 1 && data.lockdownMessage.size() <= 500
+        && data.announcementEnabled is bool
+        && data.announcementText is string && data.announcementText.size() <= 500
+        && data.announcementTone is string && data.announcementTone in ['neutral', 'silver', 'amber', 'alert']
+        && data.announcementPinned is bool
+        && data.announcementDismissible is bool
+        && data.appsEnabled is bool
+        && data.gamesEnabled is bool
+        && data.chatEnabled is bool
+        && data.chatLocked is bool
+        && data.settingsEnabled is bool
+        && data.aboutBlankEnabled is bool
+        && data.disableAds is bool
+        && isValidBoundedStringArray(data.pinnedGameIds, 100)
+        && isValidBoundedStringArray(data.disabledGameIds, 300)
+        && data.cloudProxyEnabled is bool
+        && data.cloudRelayUrl is string && data.cloudRelayUrl.size() <= 400
+        && data.cloudWispUrl is string && data.cloudWispUrl.size() <= 400
+        && data.cloudCustomProxyUrl is string && data.cloudCustomProxyUrl.size() <= 400
+        && data.updatedBy is string && data.updatedBy == request.auth.uid && isValidId(data.updatedBy)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidProxyNode(data) {
+      return data.keys().hasAll(['label', 'kind', 'url', 'enabled', 'priority', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['label', 'kind', 'url', 'enabled', 'priority', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 60
+        && data.kind is string && data.kind in ['cors-relay', 'firebase-proxy', 'worker', 'wisp', 'bare', 'uv', 'scramjet']
+        && data.url is string && data.url.size() >= 8 && data.url.size() <= 400 && data.url.matches('^(https?|wss?)://.+')
+        && data.enabled is bool
+        && data.priority is number && data.priority >= 0 && data.priority <= 1000
+        && data.createdBy is string && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidChatMessage(data) {
+      return data.keys().hasAll(['authorUid', 'handle', 'text', 'role', 'createdAt'])
+        && data.keys().hasOnly(['authorUid', 'handle', 'text', 'role', 'createdAt'])
+        && data.authorUid is string && data.authorUid == request.auth.uid && isValidId(data.authorUid)
+        && data.handle is string && data.handle.size() >= 1 && data.handle.size() <= 24
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 400
+        && data.role is string && (data.role == 'member' || (data.role == 'operator' && isAdmin()))
+        && data.createdAt == request.time;
+    }
+
+    function isChatOpenForMembers() {
+      return !exists(/databases/$(database)/documents/siteConfig/global)
+        || get(/databases/$(database)/documents/siteConfig/global).data.chatLocked != true;
+    }
+
+    function isValidAdminOperator(data, docUid) {
+      return data.keys().hasAll(['uid', 'label', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'label', 'addedBy', 'createdAt'])
+        && data.uid is string && data.uid == docUid && isValidId(data.uid)
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 60
+        && data.addedBy is string && data.addedBy == request.auth.uid && isValidId(data.addedBy)
+        && data.createdAt == request.time;
+    }
+
+    function isValidUserDirectoryEntry(data, docUid) {
+      return data.keys().hasAll(['uid', 'handle', 'handleLower', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'handle', 'handleLower', 'updatedAt'])
+        && data.uid is string && data.uid == docUid && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.handle is string && data.handle.size() >= 1 && data.handle.size() <= 24
+        && data.handleLower is string && data.handleLower.size() >= 1 && data.handleLower.size() <= 24
+        && data.updatedAt == request.time;
+    }
+
+    function isValidDmThread(data) {
+      return data.keys().hasAll([
+          'participants', 'uidA', 'uidB', 'handleA', 'handleB',
+          'lastMessageText', 'lastSenderUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'participants', 'uidA', 'uidB', 'handleA', 'handleB',
+          'lastMessageText', 'lastSenderUid', 'createdAt', 'updatedAt'
+        ])
+        && data.participants is list
+        && data.participants.size() == 2
+        && data.participants[0] is string && isValidId(data.participants[0])
+        && data.participants[1] is string && isValidId(data.participants[1])
+        && data.participants[0] != data.participants[1]
+        && data.uidA is string && data.uidA == data.participants[0]
+        && data.uidB is string && data.uidB == data.participants[1]
+        && data.handleA is string && data.handleA.size() >= 1 && data.handleA.size() <= 24
+        && data.handleB is string && data.handleB.size() >= 1 && data.handleB.size() <= 24
+        && data.lastMessageText is string && data.lastMessageText.size() <= 400
+        && data.lastSenderUid is string && isValidId(data.lastSenderUid) && data.lastSenderUid in data.participants
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidDmMessage(data) {
+      return data.keys().hasAll(['senderUid', 'senderHandle', 'text', 'createdAt'])
+        && data.keys().hasOnly(['senderUid', 'senderHandle', 'text', 'createdAt'])
+        && data.senderUid is string && data.senderUid == request.auth.uid && isValidId(data.senderUid)
+        && data.senderHandle is string && data.senderHandle.size() >= 1 && data.senderHandle.size() <= 24
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 400
+        && data.createdAt == request.time;
+    }
+
+    function isDmParticipant(threadId) {
+      return request.auth.uid in get(/databases/$(database)/documents/dmThreads/$(threadId)).data.participants;
+    }
+
+    // Connection probe document for startup health verification
+    match /test/{docId} {
+      allow get: if isValidId(docId) && docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Publicly readable global site configuration; admin-only writes
+    match /siteConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'global';
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(configId) && configId == 'global' && isValidSiteConfig(incoming());
+      allow update: if isAdmin() && isValidId(configId) && configId == 'global' && isValidSiteConfig(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'lockdownEnabled', 'lockdownTitle', 'lockdownMessage',
+          'announcementEnabled', 'announcementText', 'announcementTone',
+          'announcementPinned', 'announcementDismissible',
+          'appsEnabled', 'gamesEnabled', 'chatEnabled', 'chatLocked',
+          'settingsEnabled', 'aboutBlankEnabled', 'disableAds',
+          'pinnedGameIds', 'disabledGameIds',
+          'cloudProxyEnabled', 'cloudRelayUrl', 'cloudWispUrl', 'cloudCustomProxyUrl',
+          'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Cloud proxy endpoints synced from Firebase to all visitors
+    match /proxyNodes/{nodeId} {
+      allow get: if isValidId(nodeId) && (existing().enabled == true || isAdmin());
+      allow list: if existing().enabled == true || isAdmin();
+      allow create: if isAdmin() && isValidId(nodeId) && isValidProxyNode(incoming())
+        && incoming().createdBy == request.auth.uid && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(nodeId) && isValidProxyNode(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'label', 'kind', 'url', 'enabled', 'priority', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(nodeId);
+    }
+
+    // Live chatroom messages (publicly readable non-PII room; signed-in user required to post)
+    match /chatMessages/{messageId} {
+      allow get: if isValidId(messageId) && existing().text is string && existing().text.size() <= 400;
+      allow list: if request.query.limit != null && request.query.limit <= 60;
+      allow create: if isSignedIn()
+        && isValidId(messageId)
+        && isValidChatMessage(incoming())
+        && (isAdmin() || isChatOpenForMembers());
+      allow update: if false;
+      allow delete: if isValidId(messageId) && (isAdmin() || (isSignedIn() && existing().authorUid == request.auth.uid));
+    }
+
+    // Operator RBAC registry
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(uid) && isValidAdminOperator(incoming(), uid);
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    // Public chat handle directory (no PII) for discovering DM recipients
+    match /userDirectory/{uid} {
+      allow get: if isSignedIn() && isValidId(uid);
+      allow list: if isSignedIn()
+        && existing().uid is string
+        && existing().handle is string
+        && request.query.limit != null
+        && request.query.limit <= 50;
+      allow create: if isSignedIn()
+        && isValidId(uid)
+        && uid == request.auth.uid
+        && isValidUserDirectoryEntry(incoming(), uid);
+      allow update: if isSignedIn()
+        && isValidId(uid)
+        && uid == request.auth.uid
+        && isValidUserDirectoryEntry(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['handle', 'handleLower', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    // Private 1-on-1 Direct Message threads
+    match /dmThreads/{threadId} {
+      allow get: if isSignedIn() && isValidId(threadId) && request.auth.uid in existing().participants;
+      allow list: if isSignedIn()
+        && request.auth.uid in existing().participants
+        && request.query.limit != null
+        && request.query.limit <= 40;
+      allow create: if isSignedIn()
+        && isValidId(threadId)
+        && isValidDmThread(incoming())
+        && request.auth.uid in incoming().participants
+        && incoming().lastSenderUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(threadId)
+        && request.auth.uid in existing().participants
+        && isValidDmThread(incoming())
+        && incoming().participants == existing().participants
+        && incoming().uidA == existing().uidA
+        && incoming().uidB == existing().uidB
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastSenderUid == request.auth.uid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'handleA', 'handleB', 'lastMessageText', 'lastSenderUid', 'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow get: if isSignedIn()
+          && isValidId(threadId)
+          && isValidId(messageId)
+          && isDmParticipant(threadId);
+        allow list: if isSignedIn()
+          && isValidId(threadId)
+          && isDmParticipant(threadId)
+          && request.query.limit != null
+          && request.query.limit <= 60;
+        allow create: if isSignedIn()
+          && isValidId(threadId)
+          && isValidId(messageId)
+          && isValidDmMessage(incoming())
+          && isDmParticipant(threadId)
+          && (isAdmin() || isChatOpenForMembers());
+        allow update: if false;
+        allow delete: if isSignedIn()
+          && isValidId(threadId)
+          && isValidId(messageId)
+          && (existing().senderUid == request.auth.uid || isAdmin());
+      }
+    }
+  }
+}

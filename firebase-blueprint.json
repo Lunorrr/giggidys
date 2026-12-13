@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Global cloud-synced portal configuration, lockdown, announcement, feature toggles, catalog pins, and proxy defaults.",
+      "type": "object",
+      "properties": {
+        "lockdownEnabled": { "type": "boolean" },
+        "lockdownTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "lockdownMessage": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementText": { "type": "string", "maxLength": 500 },
+        "announcementTone": {
+          "type": "string",
+          "enum": ["neutral", "silver", "amber", "alert"],
+          "maxLength": 20
+        },
+        "announcementPinned": { "type": "boolean" },
+        "announcementDismissible": { "type": "boolean" },
+        "appsEnabled": { "type": "boolean" },
+        "gamesEnabled": { "type": "boolean" },
+        "chatEnabled": { "type": "boolean" },
+        "chatLocked": { "type": "boolean" },
+        "settingsEnabled": { "type": "boolean" },
+        "aboutBlankEnabled": { "type": "boolean" },
+        "disableAds": { "type": "boolean" },
+        "pinnedGameIds": { "type": "array" },
+        "disabledGameIds": { "type": "array" },
+        "cloudProxyEnabled": { "type": "boolean" },
+        "cloudRelayUrl": { "type": "string", "maxLength": 400 },
+        "cloudWispUrl": { "type": "string", "maxLength": 400 },
+        "cloudCustomProxyUrl": { "type": "string", "maxLength": 400 },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "lockdownEnabled",
+        "lockdownTitle",
+        "lockdownMessage",
+        "announcementEnabled",
+        "announcementText",
+        "announcementTone",
+        "announcementPinned",
+        "announcementDismissible",
+        "appsEnabled",
+        "gamesEnabled",
+        "chatEnabled",
+        "chatLocked",
+        "settingsEnabled",
+        "aboutBlankEnabled",
+        "disableAds",
+        "pinnedGameIds",
+        "disabledGameIds",
+        "cloudProxyEnabled",
+        "cloudRelayUrl",
+        "cloudWispUrl",
+        "cloudCustomProxyUrl",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ProxyNode": {
+      "title": "ProxyNode",
+      "description": "Cloud-synced proxy, Firebase Function, Cloudflare Worker, Wisp, Bare, Ultraviolet, or Scramjet endpoint.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "kind": {
+          "type": "string",
+          "enum": ["cors-relay", "firebase-proxy", "worker", "wisp", "bare", "uv", "scramjet"],
+          "maxLength": 24
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 400,
+          "pattern": "^(https?|wss?)://.+"
+        },
+        "enabled": { "type": "boolean" },
+        "priority": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "kind", "url", "enabled", "priority", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time community chat message with handle, role tag, and server timestamp.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "role": { "type": "string", "enum": ["member", "operator"], "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "handle", "text", "role", "createdAt"]
+    },
+    "AdminOperator": {
+      "title": "AdminOperator",
+      "description": "Authorized operator UID record for multi-admin Firestore RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "addedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "label", "addedBy", "createdAt"]
+    },
+    "UserDirectoryEntry": {
+      "title": "UserDirectoryEntry",
+      "description": "Public chat handle entry for discovering members to start direct messages.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "handleLower": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "handle", "handleLower", "updatedAt"]
+    },
+    "DmThread": {
+      "title": "DmThread",
+      "description": "Private 1-on-1 direct message thread metadata between two participants.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array" },
+        "uidA": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uidB": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handleA": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "handleB": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "lastMessageText": { "type": "string", "maxLength": 400 },
+        "lastSenderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "uidA", "uidB", "handleA", "handleB", "lastMessageText", "lastSenderUid", "createdAt", "updatedAt"]
+    },
+    "DmMessage": {
+      "title": "DmMessage",
+      "description": "Private direct message inside a 1-on-1 DmThread.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderHandle": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderHandle", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Global Lux Unblocker site policy, announcements, lockdown, and proxy config."
+    },
+    "/proxyNodes/{nodeId}": {
+      "schema": { "$ref": "#/entities/ProxyNode" },
+      "description": "Admin-managed cloud proxy endpoints synced live to all visitors."
+    },
+    "/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time Lux Unblocker chatroom messages."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminOperator" },
+      "description": "Operator role registry for cloud admin privileges."
+    },
+    "/userDirectory/{uid}": {
+      "schema": { "$ref": "#/entities/UserDirectoryEntry" },
+      "description": "Public chat handle lookup directory for initiating DMs."
+    },
+    "/dmThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/DmThread" },
+      "description": "Private 1-on-1 direct message conversation threads."
+    },
+    "/dmThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DmMessage" },
+      "description": "Messages inside a private 1-on-1 direct message thread."
+    }
+  }
+}
